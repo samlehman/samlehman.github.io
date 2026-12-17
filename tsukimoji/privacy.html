@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Privacy policy · tsukiMOJi</title>
+  <meta name="description" content="Privacy policy for the tsukiMOJi Android app and libraries: no data is collected.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #dfe4e8;
+      --grid: rgba(38, 45, 51, 0.06);
+      --armour: #ffffff;
+      --armour-2: #e7ebee;
+      --panel-line: #c3cbd1;
+      --edge: #262d33;
+      --ink: #1c2227;
+      --muted: #5b6770;
+      --green: #16a34a;
+      --cut: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+    a { color: var(--green); }
+    code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.85em; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    header a { display: inline-block; line-height: 0; }
+    header img { display: block; width: min(100%, 420px); height: auto; }
+    .plate {
+      --c: var(--cut);
+      clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)),
+                         calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
+      background: var(--edge);
+      padding: 2px;
+      margin-top: 20px;
+    }
+    .plate > .in {
+      clip-path: inherit;
+      background: linear-gradient(160deg, var(--armour) 0%, var(--armour) 55%, var(--armour-2) 100%);
+      padding: 28px 28px 24px;
+      position: relative;
+    }
+    .plate > .in::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--c) + 8px); right: calc(var(--c) + 8px); top: 6px;
+      height: 3px;
+      background: var(--green);
+    }
+    .label {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    h1 { margin: 0 0 4px; font-size: 32px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.1; }
+    h2 { margin: 26px 0 6px; font-size: 21px; letter-spacing: 0.06em; text-transform: uppercase; }
+    p, ul { margin: 0 0 12px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    .summary { font-size: 22px; font-weight: 600; border-left: 4px solid var(--green); padding-left: 12px; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="./"><img src="logo.png" alt="tsukiMOJi: moon phase emoji for any date" width="1280" height="400"></a>
+    </header>
+
+    <main class="plate"><div class="in">
+      <p class="label">Effective 17 December 2026</p>
+      <h1>Privacy policy</h1>
+
+      <p class="summary">tsukiMOJi doesn't collect, store or share any personal data.</p>
+
+      <p>This policy covers the tsukiMOJi Android app (“tsukiMOJi: Moon Phase Widgets”) and the
+      tsukiMOJi libraries for JavaScript, Python and Ruby. They are made by Sam Lehman.</p>
+
+      <h2>The Android app</h2>
+      <ul>
+        <li>The app works out the moon's phase on your phone from the date and time. It doesn't use the internet. It doesn't even ask for permission to.</li>
+        <li>It has no accounts, ads, analytics, crash reporting or tracking, and no third-party code that does those things.</li>
+        <li>It doesn't ask for your location, contacts, photos or any other personal information.</li>
+        <li>It saves your settings (moon faces and language) on your phone, using Android's own storage for app settings. They never leave the device. Uninstalling the app deletes them.</li>
+        <li>It uses Android's background scheduling to refresh the widgets at midnight and after the phone restarts. That's why Android lists the “run at startup”, “prevent phone from sleeping”, “view network connections” and “run foreground service” permissions. They come from Android's WorkManager library, and no data is sent anywhere.</li>
+      </ul>
+
+      <h2>The libraries</h2>
+      <p>The npm, PyPI and RubyGems packages are code that runs inside your own program. They make no network requests and collect nothing.</p>
+
+      <h2>This website</h2>
+      <p>This policy doesn't cover the tsukiMOJi web page at agroupof.com, which uses analytics to count visits.</p>
+
+      <h2>Children</h2>
+      <p>The app collects no data from anyone, including children.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new date. The history of this page is public on
+      <a href="https://github.com/samlehman/samlehman.github.io/commits/master/tsukimoji/privacy.html">GitHub</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Open an issue at <a href="https://github.com/samlehman/tsukimoji/issues">github.com/samlehman/tsukimoji/issues</a>.</p>
+    </div></main>
+
+    <footer>
+      <a href="./">tsukiMOJi</a> · <a href="https://github.com/samlehman/tsukimoji">github.com/samlehman/tsukimoji</a>
+    </footer>
+  </div>
+</body>
+</html>
