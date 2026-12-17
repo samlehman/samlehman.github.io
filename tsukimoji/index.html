@@ -283,6 +283,16 @@
     }
     .cal-export select:focus { outline: 3px solid var(--green-hi); outline-offset: 1px; }
     .cal-export button { padding: 8px 14px; }
+    a.btn {
+      display: inline-block; text-decoration: none;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 15px;
+      color: #fff; background: var(--green); padding: 8px 14px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    a.btn:hover { background: var(--green-lo); }
+    a.btn:focus-visible { outline: 3px solid var(--green-hi); outline-offset: 2px; }
+    .cal-subscribe { margin-top: 10px; }
+    .cal-subscribe p { margin: 0; flex: 1 1 100%; font-size: 14px; color: var(--muted); }
 
     /* Install */
     .install { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -404,6 +414,12 @@
         <button type="button" data-format="json">JSON</button>
         <button type="button" data-format="txt">Text</button>
         <button type="button" data-format="ics">iCal</button>
+      </div>
+      <div class="cal-export cal-subscribe">
+        <span class="label">Subscribe</span>
+        <a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fsamlehman.github.io%2Ftsukimoji%2Fmoon-phases.ics" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <a href="webcal://samlehman.github.io/tsukimoji/moon-phases.ics">Apple or Outlook</a>
+        <p>Every new moon, quarter and full moon to 2045, in your own time zone. Or add <a href="moon-phases.ics">moon-phases.ics</a> by URL in any calendar app.</p>
       </div>
     </div></section>
 
