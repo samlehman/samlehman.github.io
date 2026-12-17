@@ -403,6 +403,7 @@
         <button type="button" data-format="csv">CSV</button>
         <button type="button" data-format="json">JSON</button>
         <button type="button" data-format="txt">Text</button>
+        <button type="button" data-format="ics">iCal</button>
       </div>
     </div></section>
 
@@ -462,9 +463,9 @@ Tsukimoji.emoji <span class="c"># "🌔"</span></pre>
 
   <script type="module">
     import {
-      getMoonPhase, calendar, calendarCSV, calendarJSON, calendarText,
+      getMoonPhase, calendar, calendarCSV, calendarJSON, calendarText, calendarICS,
       PHASES, FACES, SYNODIC_MONTH_DAYS,
-    } from "https://cdn.jsdelivr.net/npm/tsukimoji@0.2.0/+esm";
+    } from "https://cdn.jsdelivr.net/npm/tsukimoji@0.4.0/+esm";
 
     const DAY_MS = 86400000;
     const JP = ["新月", "三日月", "上弦の月", "十三夜月", "満月", "寝待月", "下弦の月", "有明月"];
@@ -482,13 +483,9 @@ Tsukimoji.emoji <span class="c"># "🌔"</span></pre>
 
     const phaseEmoji = (index) => (faces && FACES[index]) || PHASES[index].emoji;
 
-    // The phase for the UTC day of `d`, the same rule as the calendar: new
-    // moon, quarters and full moon only on the day they happen. Age and
-    // illumination stay exact for `d`.
-    function phaseAt(d) {
-      const day = calendar(d, { faces })[0];
-      return { ...getMoonPhase(d, { faces }), emoji: day.emoji, name: day.name };
-    }
+    // Named by UTC day, the same rule as the calendar (new moon, quarters and
+    // full moon only on the day they happen). Age and illumination are exact for `d`.
+    const phaseAt = (d) => getMoonPhase(d, { faces });
     const pad = (n) => String(n).padStart(2, "0");
 
     // Build the static pieces once.
@@ -618,6 +615,7 @@ Tsukimoji.emoji <span class="c"># "🌔"</span></pre>
       const [text, type] =
         format === "csv" ? [calendarCSV(span, { faces }), "text/csv"] :
         format === "json" ? [calendarJSON(span, { faces }), "application/json"] :
+        format === "ics" ? [calendarICS(span, { faces }), "text/calendar"] :
         [calendarText(span, { faces }), "text/plain"];
       const url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
       const a = document.createElement("a");
